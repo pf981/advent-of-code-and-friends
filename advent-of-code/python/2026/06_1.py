@@ -3,17 +3,10 @@ import collections
 from aocd import get_data, submit
 
 inp = get_data(day=6, year=2026)
-# inp = """7-8
-# 6-9,8
-# 1-4,6
-# 5-7,6,2
-# 9-2,4
-# 3-1
-# 8-3"""
 
 m = collections.defaultdict(list)
-# Corners: 2 connections.  x4
-# Edges: 3 connections. x(n - 2) * 4
+# Corners: 2 connections. 4
+# Edges: 3 connections. (n - 2) * 4
 for line in inp.splitlines():
     a, bb = line.split("-")
     a = int(a)
@@ -39,6 +32,4 @@ while len(q) > 1:
             q.append(node2)
 
 answer1 = q[0]
-print(answer1)
-_ = submit
 submit(answer1, part="a", day=6, year=2026)
