@@ -4,24 +4,13 @@ import z3
 from aocd import get_data, submit
 
 inp = get_data(day=7, year=2026)
-# inp = """A is at 10606,13707
-# B is +17,-161 from A
-# C is -91,+60 from D
-# E is at 10379,13888
-# G is +0,-0 from H
-# SHOVEL is between F and C
-# F is at 9960,13817
-# D is between E and B"""
 
 positions = {}  # node -> (x, y)
 deltas = []  # (node, node2, dx, dy)
 betweens = []  # (node, node1, node2)
 
 all_nodes = set()
-
-
 o = z3.Solver()
-
 
 for line in inp.splitlines():
     if "is at" in line:
@@ -50,18 +39,8 @@ for line in inp.splitlines():
 
 z3_nodes = {}  # node -> [z3_x, z3_y]
 for node in all_nodes:
+    # This does not work with z3.Int. I don't know why...
     z3_nodes[node] = [z3.Real(f"{node}_x"), z3.Real(f"{node}_y")]
-    # z3_nodes[node] = [z3.Int(f"{node}_x"), z3.Int(f"{node}_y")]
-
-    # TEST
-    o.add(z3_nodes[node][0] >= 0)
-    o.add(z3_nodes[node][1] >= 0)
-    o.add(z3_nodes[node][0] <= 50_000)
-    o.add(z3_nodes[node][1] <= 50_000)
-
-# positions = {}  # node -> (x, y)
-# deltas = []  # (node, node2, dx, dy)
-# betweens = []  # (node, node1, node2)
 
 for node, (x, y) in positions.items():
     o.add(z3_nodes[node][0] == x)
@@ -72,22 +51,14 @@ for node, node2, dx, dy in deltas:
     o.add(z3_nodes[node][1] == z3_nodes[node2][1] + dy)
 
 for node, node1, node2 in betweens:
-    o.add(z3_nodes[node][0] == (z3_nodes[node1][0] + z3_nodes[node2][0]) / 2)
-    o.add(z3_nodes[node][1] == (z3_nodes[node1][1] + z3_nodes[node2][1]) / 2)
+    # o.add(z3_nodes[node][0] == (z3_nodes[node1][0] + z3_nodes[node2][0]) / 2)
+    # o.add(z3_nodes[node][1] == (z3_nodes[node1][1] + z3_nodes[node2][1]) / 2)
+    o.add(2 * z3_nodes[node][0] - z3_nodes[node1][0] == z3_nodes[node2][0])
+    o.add(2 * z3_nodes[node][1] - z3_nodes[node1][1] == z3_nodes[node2][1])
 
-    # o.add(2 * z3_nodes[node][0] - z3_nodes[node1][0] == z3_nodes[node2][0])
-    # o.add(2 * z3_nodes[node][1] - z3_nodes[node1][1] == z3_nodes[node2][1])
+if not o.check():
+    assert False
+m = o.model()
 
-    # FIXME: WHY DOESN"T THIS WORK!?
-    # x = (x1 + x2) // 2
-    # => 2 * x = x1 + x2
-    # => x2 = 2 * x - x1
-    # o.add(2 * z3_nodes[node][0] - z3_nodes[node1][0] == z3_nodes[node2][0])
-    # o.add(2 * z3_nodes[node][1] - z3_nodes[node1][1] == z3_nodes[node2][1])
-
-print(o.check())
-_ = submit
-answer = f"{o.model()[z3_nodes['X'][0]]},{o.model()[z3_nodes['X'][1]]}"
-print(answer)
-# Maybe "14352,13787"
-submit(answer, part="b", day=7, year=2026)
+answer2 = f"{m[z3_nodes['X'][0]]},{m[z3_nodes['X'][1]]}"
+submit(answer2, part="b", day=7, year=2026)
