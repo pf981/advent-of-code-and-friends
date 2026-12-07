@@ -39,7 +39,7 @@ for line in inp.splitlines():
 
 z3_nodes = {}  # node -> [z3_x, z3_y]
 for node in all_nodes:
-    # This does not work with z3.Int. I don't know why...
+    # This does not work with z3.Int because some nodes (e.g. NPKW) have non-integer coordinates
     z3_nodes[node] = [z3.Real(f"{node}_x"), z3.Real(f"{node}_y")]
 
 for node, (x, y) in positions.items():
