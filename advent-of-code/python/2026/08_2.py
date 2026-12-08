@@ -10,11 +10,11 @@ length = int(lines[2].split()[2])
 start += 100000000000000
 
 
-def get_bl(i: int) -> int:
-    assert i >= len(seed)
+def get_batch_length(i: int) -> int:
     lo = 0
     hi = 100_000_000
 
+    assert i >= len(seed)
     assert len(seed) + hi * (hi + 1) // 2 > i
     assert len(seed) + lo * (lo + 1) // 2 <= i
 
@@ -29,21 +29,14 @@ def get_bl(i: int) -> int:
     return result + 1
 
 
-def get_batch(i: int) -> tuple[int, int, int]:
-    assert i >= len(seed)
-
-    batch_length = get_bl(i)
-    batch_start = len(seed) + batch_length * (batch_length - 1) // 2
-    batch_offset = i - batch_start
-
-    return (batch_length, batch_start, batch_offset)
-
-
 def resolve(i: int) -> str:
     if i < len(seed):
         return seed[i]
 
-    batch_length, _, batch_offset = get_batch(i)
+    batch_length = get_batch_length(i)
+    batch_start = len(seed) + batch_length * (batch_length - 1) // 2
+    batch_offset = i - batch_start
+
     j = batch_length - batch_offset - 1
     return resolve(batch_length - 1 + j)
 
