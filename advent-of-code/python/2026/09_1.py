@@ -1,32 +1,4 @@
-from aocd import submit
-
-# inp = get_data(day=9, year=2026)
-with open("2026_19.txt") as f:
-    inp = f.read()
-# inp = """...#..
-# ......
-# F...F.
-# L..7..
-# ......
-# ...#.."""
-# inp = """..........
-# .|.F..|...
-# ..|....-..
-# ...L.F-..J
-# L...#...-.
-# .....-...|
-# ..7#L..|..
-# |.........
-# ..||..-.-.
-# .........."""
-
-## Completed eg
-# inp = """F-7#F7
-# L.....
-# F..JF.
-# L..7..
-# F.....
-# L-J#LJ"""
+from aocd import get_data, submit
 
 
 def get_nei(
@@ -61,15 +33,10 @@ def get_nei(
     return n, e, s, w
 
 
-def get_char(neis):
+def get_char(neis: tuple[bool | None, bool | None, bool | None, bool | None]) -> str:
     n, e, s, w = neis
 
     # |
-    # if (n, e) == (True, True):
-    #     return "|"
-    # if (n, e) in [(True, None), (None, True)]:
-    #     if (s, w) == (False, False):
-    #         return "|"
     A, B = n, s
     a, b = e, w
     if (A, B) == (True, True):
@@ -120,27 +87,23 @@ def get_char(neis):
     return "."
 
 
+inp = get_data(day=9, year=2026)
+
 grid = [list(line) for line in inp.splitlines()]
 nrows = len(grid)
 ncols = len(grid[0])
+
 # yes, no, maybe | True, False, None
 # NESW
 
 for _ in range(100):
     for r in range(nrows):
         for c in range(ncols):
-            neis = get_nei(r, c)
-
             if grid[r][c] != ".":
                 continue
 
+            neis = get_nei(r, c)
             grid[r][c] = get_char(neis)
-
-
-for line in grid:
-    print("".join(line))
-
-answer1 = 0
 
 print_time = {
     "|": 2,
@@ -151,13 +114,12 @@ print_time = {
     "J": 13,
 }
 
+answer1 = 0
 for r in range(nrows):
     for c in range(ncols):
         if grid[r][c] in ".#":
             continue
         position_factor = 1 + r + 1000 * c
-        # print(f"{r=} {c=} {position_factor=} {grid[r][c]=}")
         answer1 += position_factor * print_time[grid[r][c]]
-print(answer1)
-_ = submit
-# submit(answer1, part="a", day=9, year=2026)
+
+submit(answer1, part="a", day=9, year=2026)
