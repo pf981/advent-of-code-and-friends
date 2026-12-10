@@ -2,40 +2,6 @@ import collections
 
 from aocd import get_data, submit
 
-inp = get_data(day=10, year=2026)
-# inp = """###################
-# #@#...#@....#@....#
-# #.#.#.#.###.#.#####
-# #...#.#.#.#.#.#...#
-# #.#####.#.#.#.#.#.#
-# #....S#...#S#...#S#
-# ###################
-
-# #########################
-# #@..#.#@....#@..#.#@....#
-# #.###.#.#####.#.#.#####.#
-# #.....#.#...#.#.#.#.#...#
-# #####.#.#.###.###.#.#.###
-# #....S#....S#....S#....S#
-# #########################
-
-# #########################
-# #@..#...#@....#.#@......#
-# #.#.#.#.#.#####.#.#.#####
-# #.#...#.#.#.....#.#.....#
-# #.#######.#.###.#.#####.#
-# #...#...#.#...#.#.#...#.#
-# #.#.#.###.###.#.#.###.#.#
-# #.#....S#.....#S#...#..S#
-# #########################"""
-# inp = """###################
-# #@#...#@....#@....#
-# #.#.#.#.###.#.#####
-# #...#.#.#.#.#.#...#
-# #.#####.#.#.#.#.#.#
-# #....S#...#S#...#S#
-# ###################"""
-
 
 def next_state(
     robots: frozenset[tuple[int, int]], dr: int, dc: int
@@ -52,7 +18,8 @@ def next_state(
     return frozenset(robots2)
 
 
-# I think they're all blocked from each other
+inp = get_data(day=10, year=2026)
+
 answer2 = 1
 for part in inp.split("\n\n"):
     lines = part.splitlines()
@@ -83,12 +50,8 @@ for part in inp.split("\n\n"):
     seen = {frozenset(robots)}
     d = 0
     while q:
-        # if len(q) % 1000 == 0:
-        print(f"before: {len(q)=}")
-        l = sorted(q, key=lambda robots: sum(r + c for r, c in robots))
-        # q = collections.deque(l[-10000:])
-        q = collections.deque(l[-80_000:])
-        print(f"after: {len(q)=}")
+        li = sorted(q, key=lambda robots: sum(r + c for r, c in robots))
+        q = collections.deque(li[-20_000:])
 
         for _ in range(len(q)):
             robots = q.popleft()
@@ -110,16 +73,6 @@ for part in inp.split("\n\n"):
         break
 
     assert all(p in ends for p in robots)
-    print(f"{d=}")
     answer2 *= d
 
-    print(f"{robots=} {ends=} {valid_poss=}")
-
-print(answer2)
-_ = submit
-# submit(answer2, part="b", day=10, year=2026)
-# 16793280000 wrong
-
-# 10_000 -> 840000000
-# 50_000 -> 670680000
-# r+c, 80_000 -> 670680000
+submit(answer2, part="b", day=10, year=2026)
