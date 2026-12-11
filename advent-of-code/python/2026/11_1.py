@@ -9,5 +9,4 @@ for line in inp.splitlines():
     acc = eval(line.removeprefix("acc = "))
 
 answer1 = acc
-_ = submit
 submit(answer1, part="a", day=11, year=2026)
