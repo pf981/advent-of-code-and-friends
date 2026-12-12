@@ -15,15 +15,13 @@ for i in range(0, len(parts), 3):
 
     rooms[room_name] = (recursive_grid, mundane_grid)
 
-# bfs/dijkstra with path compression as you go
-# Assume each cell (regardless of depth) only accepts entry at the middle point of each edge
-
 nrows = len(rooms["T"][0])
 ncols = len(rooms["T"][1])
 
 assert nrows % 2
 assert ncols % 2
 
+# Assume each cell (regardless of depth) only accepts entry at the middle point of each edge
 dir_to_rc = {
     "N": (0, ncols // 2),
     "E": (nrows // 2, ncols - 1),
@@ -39,6 +37,7 @@ to_to_from = {
 }
 
 
+# bfs/dijkstra with path compression as you go
 @functools.cache
 def get_cost(from_: str, to_: str, room: str, depth: int) -> int | None:
     assert from_ != to_
