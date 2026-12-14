@@ -1,0 +1,15 @@
+// What if it was nrows == 1? Special case
+// What if ncols == 1? No issue - they will meet at @
+// What if nrows > ncols? Need to fix Xs after done wrapping
+
+HEADS ADC
+START ### START X** DUU
+START #X# WRAP *** UDD // nrows > 1
+START ___ WRAP ___ SDD // nrows == 1
+
+WRAP XX* WRAP *@# URS // First wrap A==D; Stop to prevent meet in middle
+WRAP !## WRAP #@@ URL // A still erasing
+WRAP _## WRAP _@@ URL // A done erasing
+
+WRAP _@@ STOP _** SSS // Done wrapping and done fixing
+WRAP !@@ STOP #** USS // Done wrapping; not done fixing
