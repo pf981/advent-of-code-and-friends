@@ -1,0 +1,14 @@
+// Will there be a 1x1?
+HEADS AABAAD // vX, vXCleanup+vRibbon, vRight, hX, hXCleanup+hRibbon, hRight
+START ###*** START X***** RSSSSS
+START #X#*** START X#**** RRLSSS
+START #XX*** V_RIBBON *@**** SDSSSS
+V_RIBBON *#**** V_RIBBON *@**** SDSSSS
+V_RIBBON *_**** START2 ****** SSSSSS // vRibbon done
+
+START2 ***### START2 ***X** SSSDSS
+START2 ***#X# START2 ***X#* SSSDDU
+START2 ***#XX H_RIBBON ****@* SSSSRS
+H_RIBBON ****#* H_RIBBON ****@* SSSSRS
+H_RIBBON ****@* H_RIBBON ****@* SSSSRS
+H_RIBBON ****_* STOP ****** SSSSSS // hRibbon done

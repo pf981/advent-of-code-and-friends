@@ -1,0 +1,21 @@
+// Will there be a 1x1?
+HEADS AABAADABCD
+// vX, vXCleanup+vRibbon, vRight, hX, hXCleanup+hRibbon, hRight
+// TL\, /TR, BL/, \BR
+START ###******* START X********* RSSSSSSSSS
+START #X#******* START X#******** RRLSSSSSSS
+START #XX******* V_RIBBON *@******** SDSSSSSSSS
+V_RIBBON *#******** V_RIBBON *@******** SDSSSSSSSS
+V_RIBBON *_******** START2 ********** SSSSSSSSSS // vRibbon done
+
+START2 ***###**** START2 ***X****** SSSDSSSSSS
+START2 ***#X#**** START2 ***X#***** SSSDDUSSSS
+START2 ***#XX**** H_RIBBON ****@***** SSSSRSSSSS
+H_RIBBON ****#***** H_RIBBON ****@***** SSSSRSSSSS
+H_RIBBON ****@***** H_RIBBON ****@***** SSSSRSSSSS
+H_RIBBON ****_***** DIAGS ********** SSSSSSSSSS // hRibbon done
+
+// Diags should all be finished at the same time
+DIAGS ******!!!! STEP ******@@@@ SSSSSSDDUU
+STEP ********** DIAGS ********** SSSSSSRLLR
+DIAGS ******____ STOP ********** SSSSSSSSSS
