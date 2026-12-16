@@ -1,0 +1,42 @@
+// 3x3
+//  | |
+// -4-+-2
+//  | |
+// -+-+-
+//  | |
+//  2   1
+
+// 4x4
+//  | | |
+// -4-+-4-
+//  | | |
+// -+-+-+-
+//  | | |
+// -4-+-4-
+//  | | |
+
+// I think 1 reader, 4 writers
+// Maybe easier with on reader, 1 writer
+// Easier because fewer edge cases between 3x3 vs 4x4 in terms of skipping cells
+// You just have writer states TL, TR, BL, BR.
+
+// TL Group: TL (Reader), TR, BL, BR
+// TR Group: TL, TR, BL, BR
+// BL Group: TL, TR, BL, BR
+// BR Group: TL, TR, BL, BR
+HEADS EEEEEEEEEEEEEEEE
+START **************** FIND_CENTERS **************** SSSSRRRRDDDDDDDD
+FIND_CENTERS ***************| FIND_CENTERS **************** SSSSRRRRDDDDDDDD
+FIND_CENTERS ***************+ FIND_CENTERS2 **************** SSSSRRRRDDDDDDDD
+FIND_CENTERS2 ***************| FIND_CENTERS2 **************** SSSSRRRRDDDDDDDD
+FIND_CENTERS2 ***************+ FIND_CENTERS3 **************** SSSSRRRRDDDDDDDD
+
+READ_LEFT #*** READ_LEFT #### LRLR
+READ_LEFT .*** READ_LEFT .... LRLR
+READ_LEFT _*** READ_RIGHT **** UUDD
+READ_RIGHT _*** CHECK_DONE **** RLRL
+CHECK_DONE _*** STOP **** SSSS
+CHECK_DONE !*** READ_RIGHT **** SSSS
+READ_RIGHT #*** READ_RIGHT #### RLRL
+READ_RIGHT .*** READ_RIGHT .... RLRL
+READ_RIGHT |*** READ_LEFT **** LRLR
