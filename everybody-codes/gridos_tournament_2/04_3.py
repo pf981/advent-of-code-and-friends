@@ -39,19 +39,14 @@ def generate_code() -> str:
                 # Trim
                 p(f"COUNT_{i}_{j} _ TRIM_{i}_{j} * U")
                 p(f"TRIM_{i}_{j} V TRIM_{i}_{j - 1} _ U")
-                # if j - 1 != 0:
-                #     p(f"TRIM_{i}_{j} V TRIM_{i}_{j - 1} _ U")
-                # else:
-                #     p(f"TRIM_{i}_{j} V NEXT _ U")
 
+        # Extend if trimmed to 0
         p(f"TRIM_{i}_0 | PLACE_{i} * D")
         p(f"TRIM_{i}_0 V NEXT * U")
 
     for i in range(2, MAX_LEN + 1):
         p(f"PLACE_{i} _ PLACE_{i - 1} V D")
     p("PLACE_1 _ NEXT V U")
-
-    # TODO: Make sure non zero after trim
 
     return "\n".join(lines)
 
