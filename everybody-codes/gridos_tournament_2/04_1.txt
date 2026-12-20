@@ -1,0 +1,22 @@
+HEADS AA
+START == CHECK ** DD
+START __ STOP ** SS
+
+NEXT == START ** RR
+
+CHECK __ NEXT ** UU
+CHECK || CHECK ** SD
+CHECK |_ UP ** UU
+
+CHECK |V CHECK ** DD
+CHECK VV CHECK *_ SD
+CHECK V_ UP ** UU
+
+UP |_ UP ** UU
+UP =_ UP ** SU
+UP |V UP ** UU
+UP || UP ** UU
+UP =V UP ** SU
+UP =| UP ** SU
+
+UP == START ** RR
