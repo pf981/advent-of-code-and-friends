@@ -1,0 +1,42 @@
+HEADS A
+START . U A U
+START A R B R
+START B D C D
+START C START * L
+
+U . U A U
+U # START * D
+U _ START * D
+U A START * D
+U B START * D
+U C START * D
+
+R . U A U
+R # START * L
+R _ START * L
+R A START * L
+R B START * L
+R C START * L
+
+D . U A U
+D # START * U
+D _ START * U
+D A START * U
+D B START * U
+D C START * U
+
+L . U A U
+L # STOP * S
+L _ STOP * S
+L A STOP * S
+L B STOP * S
+L C STOP * S
+
+START ? STOP + S
+U ? STOP + S
+R ? STOP + S
+D ? STOP + S
+L ? STOP + S
+
+
+

@@ -1,0 +1,106 @@
+HEADS A
+START . U A U
+START A R B R
+START B D C D
+START C START * L
+
+U . U A U
+U # START * D
+U _ START * D
+U A START * D
+U B START * D
+U C START * D
+
+R . U A U
+R # START * L
+R _ START * L
+R A START * L
+R B START * L
+R C START * L
+
+D . U A U
+D # START * U
+D _ START * U
+D A START * U
+D B START * U
+D C START * U
+
+L . U A U
+L # STOP * S
+L _ STOP * S
+L A STOP * S
+L B STOP * S
+L C STOP * S
+
+START ? START2 + R // I think this is really "L" state
+U ? START2 + D
+R ? START2 + L
+D ? START2 + U
+L ? START2 + R
+
+
+
+/////////////
+
+
+
+START2 . U2 X U
+START2 A U2 X U
+START2 B U2 X U
+START2 C U2 X U
+START2 X R2 Y R
+START2 Y D2 Z D
+START2 Z START2 * L
+
+U2 . U2 X U
+U2 A U2 X U
+U2 B U2 X U
+U2 C U2 X U
+U2 # START2 * D
+U2 _ START2 * D
+U2 X START2 * D
+U2 Y START2 * D
+U2 Z START2 * D
+U2 + START2 * D
+
+R2 . U2 X U
+R2 A U2 X U
+R2 B U2 X U
+R2 C U2 X U
+R2 # START2 * L
+R2 _ START2 * L
+R2 X START2 * L
+R2 Y START2 * L
+R2 Z START2 * L
+R2 + START2 * L
+
+D2 . U2 X U
+D2 A U2 X U
+D2 B U2 X U
+D2 C U2 X U
+D2 # START2 * U
+D2 _ START2 * U
+D2 X START2 * U
+D2 Y START2 * U
+D2 Z START2 * U
+D2 + START2 * U
+
+L2 . U2 X U
+L2 A U2 X U
+L2 B U2 X U
+L2 C U2 X U
+L2 # STOP * S
+L2 _ STOP * S
+L2 X STOP * S
+L2 Y STOP * S
+L2 Z STOP * S
+L2 + STOP * S
+
+START2 ? STOP + S
+U2 ? STOP + S
+R2 ? STOP + S
+D2 ? STOP + S
+L2 ? STOP + S
+
+
+
