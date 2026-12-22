@@ -15,7 +15,6 @@ def generate_code() -> str:
     # When something is fully explored, just make it "#"
 
     m = dict(zip([(backtrack_direction, last_checked) for backtrack_direction in "XURDL" for last_checked in "URDL"], string.ascii_letters))
-    m_rev = {v: k for k, v in m.items()}
 
     flip = {
         "U": "D",
@@ -45,8 +44,6 @@ def generate_code() -> str:
         s = "URDL"
         new_dir = s[s.index(last_checked) + 1:].replace(backtrack_direction, "")[0]
         p(f"START {ch} {new_dir} {m[(backtrack_direction, new_dir)]} {new_dir}")
-
-        print(f'{backtrack_direction=} {last_checked=} -> {new_dir=}')
 
     for state in "URDL":
         # New tiles
