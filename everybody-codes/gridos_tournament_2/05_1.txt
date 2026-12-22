@@ -37,6 +37,3 @@ U ? STOP + S
 R ? STOP + S
 D ? STOP + S
 L ? STOP + S
-
-
-

@@ -1,4 +1,3 @@
-import itertools
 import string
 
 def generate_code() -> str:
@@ -7,23 +6,14 @@ def generate_code() -> str:
     def p(s):
         lines.append(s)
 
-    # Character encodes the available directions
-    # Note that backtrack is an available direction if that backtrack leads
-    # to a new untraversed direction
-
-    # But how would that work for cycles? I guess you never traverse into an explored
-    # square. You only ever backtrack into that square
-
-    # Maybe you just need to store U, R, D, L in the tile.
-
-    # I think you need to traverse the backtrack direction LAST.
+    # Need to traverse the backtrack direction LAST.
     # So need to encode backtrack_direction+last_checked
-
+    #
     # (backtrack_direction, last_checked) -> ch
     # X means start point
-    # Note that to backtrack, you need to flip backtrack_direction
-
+    #
     # When something is fully explored, just make it "#"
+
     m = dict(zip([(backtrack_direction, last_checked) for backtrack_direction in "XURDL" for last_checked in "URDL"], string.ascii_letters))
     m_rev = {v: k for k, v in m.items()}
 
@@ -69,8 +59,6 @@ def generate_code() -> str:
 
         # Targets
         p(f"{state} ? START + {back}")
-
-
 
     return "\n".join(lines)
 

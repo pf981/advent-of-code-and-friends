@@ -39,9 +39,7 @@ D ? START2 + U
 L ? START2 + R
 
 
-
 /////////////
-
 
 
 START2 . U2 X U
@@ -101,6 +99,3 @@ U2 ? STOP + S
 R2 ? STOP + S
 D2 ? STOP + S
 L2 ? STOP + S
-
-
-
